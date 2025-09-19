@@ -1,0 +1,1 @@
+import{j as n}from"./index-7b8e1794.js";const r=()=>n.jsxs("section",{children:[n.jsx("h4",{children:"场景六：大型活动策划与宣传"}),n.jsxs("p",{children:[n.jsx("strong",{children:"核心目标:"})," 演示AI如何帮助文秘人员高效完成大型活动的策划、组织和宣传工作。"]}),n.jsxs("p",{children:[n.jsx("strong",{children:"核心技法:"})," 活动策划、宣传文案生成、媒体资源整合"]})]});export{r as default};

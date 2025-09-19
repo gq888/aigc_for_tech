@@ -1,0 +1,1 @@
+import{j as s}from"./index-7b8e1794.js";const n=()=>s.jsxs("section",{children:[s.jsx("h4",{children:"场景七：引入思维模型的危机情境模拟与推演"}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心目标:"})," 演示AI如何帮助文秘人员在危机情境下，运用科学思维模型进行快速分析和决策。"]}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心技法:"})," 思维模型应用、情景模拟、决策树分析"]})]});export{n as default};

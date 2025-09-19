@@ -1,0 +1,1 @@
+import{j as e}from"./index-7b8e1794.js";const r=()=>e.jsx("section",{children:e.jsxs("section",{children:[e.jsx("h3",{className:"chapter-title",children:"第一篇章：日常办公的“超级加速器”"}),e.jsx("div",{className:"value-card",children:e.jsxs("p",{children:[e.jsx("strong",{children:"价值导向:"})," 本篇章的核心，是学习如何将AI作为日常工作的“效率倍增器”，将文秘同志从繁琐、重复的事务性工作中解放出来，聚焦于更有创造性的核心任务。"]})})]})});export{r as default};

@@ -1,0 +1,1 @@
+import{j as n}from"./index-7b8e1794.js";const s=()=>n.jsxs("section",{children:[n.jsx("h4",{children:"场景五：高情商的跨部门沟通协调"}),n.jsxs("p",{children:[n.jsx("strong",{children:"核心目标:"})," 演示AI如何帮助文秘人员在复杂的组织环境中，实现高情商、高效率的跨部门沟通。"]}),n.jsxs("p",{children:[n.jsx("strong",{children:"核心技法:"})," 话术优化、角色模拟、冲突调解"]})]});export{s as default};

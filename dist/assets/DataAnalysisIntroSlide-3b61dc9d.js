@@ -1,0 +1,1 @@
+import{j as s}from"./index-7b8e1794.js";const n=()=>s.jsxs("section",{children:[s.jsx("h4",{children:"场景四：数据分析与决策支持"}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心目标:"})," 演示AI如何快速处理和分析大量数据，为决策提供数据支持。"]}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心技法:"})," 数据可视化、趋势分析、预测模型构建"]})]});export{n as default};

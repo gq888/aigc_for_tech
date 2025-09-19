@@ -1,0 +1,1 @@
+import{j as s}from"./index-7b8e1794.js";const n=()=>s.jsxs("section",{children:[s.jsx("h4",{children:"场景三：知识管理与信息检索"}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心目标:"})," 演示AI如何帮助文秘人员构建个人知识图谱，实现快速、精准的信息检索。"]}),s.jsxs("p",{children:[s.jsx("strong",{children:"核心技法:"})," 文档摘要、知识图谱构建、智能问答"]})]});export{n as default};

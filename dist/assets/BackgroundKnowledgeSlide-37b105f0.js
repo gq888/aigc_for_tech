@@ -1,0 +1,1 @@
+import{j as e}from"./index-7b8e1794.js";const r=()=>e.jsxs("section",{children:[e.jsx("h4",{children:"背景知识：通用模型 vs. 推理模型"}),e.jsx("p",{className:"fragment",children:"我们今天会用到多种AI能力，它们背后是不同的‘大脑’。理解它们的区别，能帮助我们更好地分配任务，确保安全与专业……"})]});export{r as default};
