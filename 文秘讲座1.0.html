@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>智领文枢：生成式AI在国企文秘工作中的高阶应用</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.css" id="theme">
+
+  <!-- Custom Styles for a modern, corporate, and minimalist look -->
+  <style>
+    :root {
+      --r-background-color: #fdfdfd;
+      --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+      --r-main-color: #333;
+      --r-heading-color: #111;
+      --r-link-color: #005A9C;
+      --r-selection-background-color: rgba(0, 90, 156, 0.25);
+      --r-heading-font: var(--r-main-font);
+      --r-heading-text-transform: none;
+      --r-heading-font-weight: 600;
+      --r-block-margin: 20px;
+      --highlight-color: #005A9C; /* Corporate Blue for emphasis */
+      --danger-color: #D9534F; /* Red for warnings/principles */
+    }
+
+    .reveal {
+      font-family: var(--r-main-font);
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal h1,
+    .reveal h2,
+    .reveal h3,
+    .reveal h4 {
+      font-family: var(--r-heading-font);
+      color: var(--r-heading-color);
+      text-transform: var(--r-heading-text-transform);
+      font-weight: var(--r-heading-font-weight);
+      margin-bottom: 30px;
+      padding: 0 40px;
+    }
+    
+    .reveal h1 { font-size: 2.5em; }
+    .reveal h2 { font-size: 1.7em; }
+    .reveal h3 { font-size: 1.3em; }
+    .reveal h4 { font-size: 1.1em; }
+
+    .reveal p, .reveal li {
+      font-size: 0.85em;
+      line-height: 1.7;
+      padding: 0 40px;
+    }
+
+    .reveal ul {
+      list-style: none;
+      padding: 0;
+      margin-left: 0;
+    }
+
+    .reveal li {
+      padding-left: 2em;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .reveal li::before {
+      content: "■";
+      color: var(--highlight-color);
+      position: absolute;
+      left: 40px;
+      top: 0.15em;
+      font-size: 0.8em;
+    }
+
+    .reveal pre {
+      border-radius: 8px;
+      border: 1px solid #eee;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      width: calc(100% - 80px);
+      margin: 20px 40px;
+      font-size: 0.6em;
+    }
+
+    .reveal pre code {
+      padding: 15px 25px;
+      max-height: 500px;
+      line-height: 1.6;
+      white-space: pre-wrap; /* This is the key for wrapping */
+      word-wrap: break-word;   /* Ensures long words break */
+    }
+    
+    .reveal .highlight {
+      color: var(--highlight-color);
+      font-weight: 600;
+    }
+
+    .reveal .chapter-title {
+      font-size: 1.1em;
+      color: #888;
+      font-weight: 400;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 40px;
+    }
+    
+    .reveal .task-title {
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 10px;
+        padding: 0 40px;
+    }
+    
+    .reveal .value-card {
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--highlight-color);
+        padding: 20px;
+        margin: 20px 40px;
+        border-radius: 0 8px 8px 0;
+        width: calc(100% - 80px);
+    }
+     .reveal .value-card p {
+        padding: 0;
+     }
+    
+    .reveal .expert-tip {
+        background-color: #fff9e6;
+        border-left: 4px solid #f0ad4e;
+    }
+    
+    /* Prompt Engineering Color Styles */
+    .prompt-role { color: #D9534F; font-weight: bold; } /* Red */
+    .prompt-task { color: #0275D8; } /* Blue */
+    .prompt-context { color: #5CB85C; } /* Green */
+    .prompt-format { color: #F0AD4E; } /* Orange */
+    .prompt-technique { color: #6f42c1; font-style: italic; } /* Purple */
+
+  </style>
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <!-- Title Slide -->
+      <section>
+        <div style="text-align: center; margin-top: 15%;">
+            <h1 style="padding: 0;">智领文枢</h1>
+            <h2 class="fragment" style="padding: 0;">生成式AI在国企文秘工作中的高阶应用</h2>
+        </div>
+      </section>
+
+      <!-- Opening -->
+      <section>
+        <h4>开场白</h4>
+        <p class="fragment">各位奋战在国企文秘战线的同事们，大家好！</p>
+        <p class="fragment">在信息如海、任务繁重的今天，我们不仅要做信息的‘处理者’，更要成为决策的‘赋能者’。生成式AI，将是我们手中最强大的‘<span class="highlight">赋能百宝箱</span>’。</p>
+        <p class="fragment">今天，我们将一同模拟一位国企文秘的一天，看他/她如何驾驭一个由多种AI工具组成的‘数字大脑’，高效、精准地完成从会务管理到公文写作的各项挑战。</p>
+      </section>
+      
+      <!-- Principle One -->
+      <section>
+        <h3 style="color: var(--danger-color);">第一原则：安全与保密</h3>
+        <p class="fragment">在开始之前，我们必须确立第一原则：<strong>数据安全与绝对保密</strong>。</p>
+        <p class="fragment">在国企环境的实际工作中，处理任何涉及公司内部经营数据、领导讲话、会议纪要、人事信息等内容时，<strong>必须在企业授权的、私有化部署的AI环境中进行</strong>。</p>
+        <p class="fragment">严禁将任何涉密或敏感信息上传到公共互联网AI平台。这是我们文秘工作不可逾越的铁律与红线。</p>
+      </section>
+      
+      <!-- Background Knowledge -->
+      <section>
+          <h4>背景知识：通用模型 vs. 推理模型</h4>
+          <p class="fragment">我们今天会用到多种AI能力，它们背后是不同的‘大脑’。理解它们的区别，能帮助我们更好地分配任务，确保安全与专业……</p>
+          <!-- A simple diagram could be added here -->
+      </section>
+
+      <!-- Chapter 1 -->
+      <section>
+        <section>
+          <h3 class="chapter-title">第一篇章：日常办公的“超级加速器”</h3>
+          <div class="value-card">
+              <p><strong>价值导向:</strong> 本篇章的核心，是学习如何将AI作为日常工作的“效率倍增器”，将文秘同志从繁琐、重复的事务性工作中解放出来，聚焦于更有创造性的核心任务。</p>
+          </div>
+        </section>
+        
+        <section>
+            <h4>场景一：会议全流程智能管理</h4>
+            <p><strong>核心目标:</strong> 演示AI如何无缝衔接会前、会中、会后全流程，实现会议效率的倍增。</p>
+            <p><strong>核心技法:</strong> 语音转录、信息摘要与结构化生成</p>
+        </section>
+        <section>
+            <h4>任务1【巨细无遗】</h4>
+            <p class="task-title">根据一句模糊的指令，快速生成一份要素齐全、考虑周全的正式会议议程。</p>
+            <pre><code data-trim data-noescape><span class="prompt-role">请扮演一位资深行政秘书。</span>
+<span class="prompt-context">我收到一封来自领导的邮件，内容是“小王，下周三下午我们和技术部、市场部开个会，讨论一下‘智信’新产品的推广方案。你安排一下。”</span>
+<span class="prompt-task">请根据这个指令，为我生成一份详细的会议议程。</span>
+<span class="prompt-format">议程应包含：会议主题、时间、地点、参会部门/人员、主持人，并合理推测出3-4个关键讨论议题。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【提纲挈领】</h4>
+            <p class="task-title">将一段冗长、杂乱的会议录音转文字稿，一键提炼为包含核心观点和待办事项的结构化纪要。</p>
+            <pre><code data-trim data-noescape><span class="prompt-role">请扮演一名高效的会议记录员。</span>
+<span class="prompt-context">我已为你提供一段关于“智信”产品推广会的录音转文字稿。</span>
+<span class="prompt-task">请严格依据文本内容，完成以下任务：
+1. 以无序列表形式，总结会议的核心议题和主要结论。
+2. 以Markdown表格形式，清晰地列出“待办事项”、“责任人”和“完成时限”。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【一挥而就】</h4>
+            <p class="task-title">基于AI整理好的会议纪要核心内容，快速生成一篇符合国企公文规范的正式《会议纪要》文件。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">非常棒。现在，请基于你刚才生成的会议纪要核心内容，</span>
+<span class="prompt-task">为我撰写一份正式的、呈报上级领导的《关于“智信”产品推广协调会的会议纪要》。</span>
+<span class="prompt-format">请注意使用国企公文的正式语体，包含规范的标题、文号、主送机关、正文和落款。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【因人而异】</h4>
+            <p class="task-title">根据待办事项列表，自动为不同责任人生成措辞精准、任务明确的个性化邮件通知。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">现在，请根据待办事项列表，分别为技术部的李工（负责技术文档准备）和市场部的张经理（负责渠道调研）两人，分别撰写一封任务提醒邮件。</span>
+<span class="prompt-format">邮件内容需明确具体任务、截止日期，并附上相关的会议决议，语气要正式、礼貌且清晰。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务5【善始善终】</h4>
+            <p class="task-title">演示如何利用AI工具，根据会议纪要中的待办事项，自动生成督办单并草拟跟进邮件，形成工作闭环。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">基于刚才的会议纪要，</span>
+<span class="prompt-task">请生成一份包含“事项、责任人、完成时限、当前进展”的Markdown格式督办表格，并为“渠道调研”这个任务，草拟一封一周后发给张经理的进度询问邮件。</span></code></pre>
+        </section>
+
+        <section>
+            <h4>场景二：复杂公文与汇报材料的智能生成</h4>
+            <p><strong>核心目标:</strong> 演示AI如何从内容到形式，一站式生成专业的公文、汇报PPT及配套材料。</p>
+            <p><strong>核心技法:</strong> 文本扩写、AI辅助快速绘图、PPT一键生成</p>
+        </section>
+        <section>
+            <h4>任务1【聚沙成塔】</h4>
+            <p class="task-title">将零散的工作要点，快速扩写并组织成一篇结构完整、逻辑清晰的报告初稿。</p>
+            <pre><code data-trim data-noescape><span class="prompt-role">请扮演一名资深笔杆子。</span>
+<span class="prompt-context">我为你提供以下第一季度的工作要点，</span>
+<span class="prompt-task">请围绕“降本增效、开拓创新”两大主题，为我组织材料，并生成一份约800字的《公司第一季度工作总结》的初稿。</span>
+<span class="prompt-context">要点如下：[粘贴工作要点]...</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【精雕细琢】</h4>
+            <p class="task-title">对一份已有的文稿进行语言上的精炼和润色，使其更专业、更符合公文语体风格。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">我这里有一段工作汇报的草稿，语言有些啰嗦。</span>
+<span class="prompt-task">请你对其进行精简和润色，删除不必要的口头禅和重复表述，使用更精炼、更正式的词语，使总字数减少约30%，并提升专业性。</span>
+<span class="prompt-context">草稿：“这个季度我们真的是非常努力，克服了很多困难，终于把那个老大难的系统问题给解决了，成本也降了不少……”</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【意在笔先】</h4>
+            <p class="task-title">在构思复杂流程时，通过文本指令快速生成草图，用于内部快速对齐思路。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">我需要快速构思一个“客户问题响应流程”的草图，用于内部讨论。</span>
+<span class="prompt-format">请用简洁的图示，表达这个流程：从“接收问题”开始，分叉到“技术问题”和“客服问题”，两者都汇入“处理与跟进”，最后是“问题关闭”和“客户回访”。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【化繁为简】</h4>
+            <p class="task-title">将定稿的工作总结，快速转化为一套结构完整、重点突出的汇报PPT。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">基于最终版的《公司第一季度工作总结》，</span>
+<span class="prompt-task">请为我生成一份汇报PPT。</span>
+<span class="prompt-format">要求：
+1.  自动提取核心章节作为PPT的主要页面标题。
+2.  将每个章节的关键段落，提炼为要点式内容。
+3.  为报告中的关键数据，建议使用柱状图或饼图进行可视化。
+4.  整体风格要求商务、简洁。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务5【相得益彰】</h4>
+            <p class="task-title">为生成的PPT，自动创建一份详细的“演讲者备注”或“汇报讲稿”，确保汇报人能精准、生动地进行讲解。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">基于这份PPT的结构和要点，</span>
+<span class="prompt-task">请为每一页幻灯片生成详细的演讲者备注，补充背景信息、数据来源和需要重点强调的观点。</span></code></pre>
+        </section>
+        <section>
+            <div class="value-card expert-tip">
+                <p><strong>专家提示：常见误区</strong></p>
+                <p style="font-size: 0.9em;">AI生成的内容，尤其是公文和纪要，必须经过人工的最终审核。切忌‘一键生成、一键发送’，AI是高效的‘草稿秘书’，但你才是最终的‘责任编辑’。</p>
+            </div>
+        </section>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section>
+        <section>
+          <h3 class="chapter-title">第二篇章：信息处理与决策的“智慧外脑”</h3>
+          <div class="value-card">
+              <p><strong>价值导向:</strong> 本篇章的核心，是学习如何利用AI，将文秘工作从“信息传递者”，转变为“决策支持者”，通过深度信息挖掘与分析，为领导提供更有预见性、更有价值的决策参考。</p>
+          </div>
+        </section>
+        <section>
+            <h4>场景三：多模态情报分析</h4>
+            <p><strong>核心目标:</strong> 演示AI如何同时“阅读”文字报告和“理解”图片图表，进行综合分析，并生成交互式图表与信息图。</p>
+            <p><strong>核心技法:</strong> 多模态融合、RAG、信息图生成、HTML+JS交互式可视化、深度研究</p>
+        </section>
+        <section>
+            <h4>任务1【去芜存菁】</h4>
+            <p class="task-title">从多份不同来源的报告以及一张包含复杂图表的图片中，快速、精准地提取核心观点并进行交叉对比验证。</p>
+            <pre><code data-trim data-noescape><span class="prompt-role">请扮演一名行业分析师。</span>
+<span class="prompt-context">我已为你提供了三份关于“新能源汽车行业”的最新报告，以及一张行业竞争格局的图片。</span>
+<span class="prompt-task">请严格依据所有这些材料，完成以下任务：
+1.  分别总结三份报告和图片图表的核心观点。
+2.  以Markdown表格形式，对比不同来源信息在“市场增长预测”和“技术发展趋势”两个方面的异同点。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【披沙拣金】</h4>
+            <p class="task-title">基于对比分析的结果，结合公司自身情况，推导出对公司有价值的机遇与挑战。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">分析非常到位。现在，请基于你刚才的对比分析，并结合我司“专注于商用电动车”的业务背景，</span>
+<span class="prompt-task">为我们提炼出2-3个最值得关注的“发展机遇”和“潜在风险”，并说明理由。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【图文并茂】</h4>
+            <p class="task-title">将复杂的分析结论，转化为一张清晰、美观、易于传播的信息图。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">基于我们对新能源商用车市场的分析，</span>
+<span class="prompt-task">请设计一个信息图（Infographic）的核心文案和布局建议，以展示我们的三大机遇和两大风险。</span>
+<span class="prompt-format">要求：
+1. 为每个机遇和风险设计一个醒目的标题和一个图标建议。
+2. 用简短的数据和文字说明每个要点。
+3. 提出一个整体的布局构思，例如“从上到下，左侧为机遇，右侧为风险，用箭头串联”。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【动态呈现】</h4>
+            <p class="task-title">将分析得出的枯燥数据，生成可交互的网页图表，让领导能直观探索数据。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">为了向领导动态展示近三年的销售数据（产品A, B, C），请为我生成一段完整的HTML代码。</span>
+<span class="prompt-format">要求：
+1.  使用<span class="prompt-technique">ECharts.js库</span>创建一个折线图。
+2.  图表需要包含标题、图例和工具提示（鼠标悬浮时显示具体数值）。
+3.  用户可以通过点击图例，来显示或隐藏特定产品的折线。
+4.  代码要完整，可以直接在浏览器中运行。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务5【撮要删繁】</h4>
+            <p class="task-title">将复杂的分析过程和数据洞察，浓缩为一份不超过300字、直击要害的决策参考摘要。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">非常好！现在请将你提炼出的机遇和风险，以及数据洞察，</span>
+<span class="prompt-task">整合成一份不超过300字的《关于新能源商用车市场动态的决策参考摘要》，供领导参阅。</span>
+<span class="prompt-format">要求：观点鲜明，数据准确，只讲干货。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务6【远见卓识】</h4>
+            <p class="task-title">演示AI如何针对一个复杂的战略问题，进行深度研究，通过综合、推理多源信息，形成有数据支撑的、结构化的决策建议。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">王总需要一份关于“华夏重工是否应该进入并主攻换电重卡赛道”的深度研究摘要。</span>
+<span class="prompt-role">请你扮演首席战略顾问，</span>
+<span class="prompt-task">综合我提供的所有材料（三份报告、竞争格局图、公司自身情况和销售数据），进行深度研究，并给出一份包含核心观点、关键数据支撑、主要风险和初步行动建议的报告。</span>
+<span class="prompt-format">要求引用信息来源。</span></code></pre>
+        </section>
+        <section>
+            <div class="value-card expert-tip">
+                <p><strong>专家提示：常见误区</strong></p>
+                <p style="font-size: 0.9em;">向AI投喂数据进行分析时，‘垃圾进，垃圾出’。确保提供给AI的信息源是高质量、准确的，这决定了它分析结果的价值上限。</p>
+            </div>
+        </section>
+      </section>
+      
+      <!-- ... Remaining Chapters and Scenes will follow the same structure ... -->
+
+      <section>
+        <section>
+          <h3 class="chapter-title">第三篇章：沟通协调与执行落地的“全能助手”</h3>
+          <div class="value-card">
+              <p><strong>价值导向:</strong> 本篇章的核心，是学习如何运用AI提升沟通艺术和执行效率，将文秘打造为组织内部的“润滑剂”和“加速器”，确保各项工作高效落地。</p>
+          </div>
+        </section>
+        <section>
+            <h4>场景四：领导讲话稿的智能辅助撰写</h4>
+            <p><strong>核心目标:</strong> 演示AI如何作为“金牌笔杆子”，辅助构思、起草和完善一篇有高度、有温度、有深度的领导讲话稿。</p>
+            <p><strong>核心技法:</strong> 链式思考、知识检索、风格模仿、语言增强</p>
+        </section>
+        <section>
+            <h4>任务1【高屋建瓴】</h4>
+            <p class="task-title">根据讲话要求，引导AI进行“链式思考”，生成一份逻辑严密、层次分明的讲话提纲。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">请为公司年度表彰大会，设计一份董事长讲话稿的详细提纲。</span>
+<span class="prompt-technique">在给出最终提纲前，请先按以下步骤思考并展示你的思考过程：
+1. 分析受众：本次讲话的核心受众是谁？他们最关心什么？
+2. 明确目标：本次讲话希望达到什么核心目的？（如：凝聚人心、明确方向等）
+3. 构建逻辑链：基于目标和受众，设计一个层层递进的逻辑结构。
+4. 输出提纲：最后，根据你的逻辑链，生成详细提纲。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【妙笔生花】</h4>
+            <p class="task-title">为讲话稿的关键部分（如开头、结尾）创作有感染力的“金句”，提升文采。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">讲话稿的开头和结尾至关重要。</span>
+<span class="prompt-task">请根据“感恩过往，奋斗未来”的主题，分别为这篇讲话稿创作三个不同的“开场白”和三个不同的“结束语”。</span>
+<span class="prompt-format">要求：开场白要能迅速抓住人心，结束语要能鼓舞士气、余音绕梁。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【引经据典】</h4>
+            <p class="task-title">为讲话稿中的某个论点，快速、精准地找到合适的历史典故、诗词或案例作为佐证材料。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">在讲话稿的“分析形势”部分，我们需要强调“在不确定的市场环境中保持战略定力”的重要性。</span>
+<span class="prompt-task">请为这个论点，提供一个历史典故、一句相关古诗词、以及一个当代知名企业的成功案例，作为论据。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【明察秋毫】</h4>
+            <p class="task-title">让AI扮演审稿人，对已完成的稿件进行批判性审阅，从第三方视角提出修改意见。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">演练一下。</span>
+<span class="prompt-role">现在请你扮演一位经验丰富、眼光挑剔的办公室主任，</span>
+<span class="prompt-task">审阅我写的这段讲话稿草稿。请从“逻辑是否严密”、“语言是否精准”、“情感是否到位”三个角度，指出其中存在的2-3个问题，并给出具体的修改建议。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务5【防微杜渐】</h4>
+            <p class="task-title">利用AI，对照内部的规章制度，审查讲话稿是否存在表述不当、与政策口径不符或可能引发歧义的风险点。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">我已上传我司的《对外宣传工作纪律红线》作为背景知识。</span>
+<span class="prompt-task">请严格审查这份讲话稿，并指出其中可能违反规定或存在舆论风险的表述。</span></code></pre>
+        </section>
+        <section>
+            <h4>场景五：高情商的跨部门沟通协调</h4>
+            <p><strong>核心目标:</strong> 演示AI在处理复杂沟通场景下的文案撰写与思路可视化能力。</p>
+            <p><strong>核心技法:</strong> 风格迁移、情感计算、SVG图形生成</p>
+        </section>
+        <section>
+            <h4>任务1【谦恭有礼】</h4>
+            <p class="task-title">撰写一封请求兄弟部门配合工作，且让人难以拒绝的邮件，体现高情商沟通。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">我们部门需要财务部在本周五前，提前提供一份季度预算执行数据，这比常规流程要早。</span>
+<span class="prompt-task">请帮我给财务部负责人写一封邮件。</span>
+<span class="prompt-format">要求：1. 诚恳说明我们需要数据的紧迫性和重要性（用于紧急项目申报）。2. 充分表达对打乱对方工作节奏的歉意。3. 姿态要低，语气要真诚，体现合作精神。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【春风化雨】</h4>
+            <p class="task-title">针对一个潜在的部门间矛盾，起草一份中立、客观的沟通斡旋文案，推动问题解决。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">背景：市场部抱怨技术部开发的新功能不稳定，影响客户使用；技术部则认为市场部提出的需求变更太频繁。</span>
+<span class="prompt-role">请你扮演办公室协调人，</span>
+<span class="prompt-task">分别给两个部门的负责人草拟一段微信沟通文案，旨在召集一次沟通会。</span>
+<span class="prompt-format">要求：对双方的难处都表示理解，强调共同目标，提议坐下来一起寻找解决方案。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【曲径通幽】</h4>
+            <p class="task-title">将复杂的沟通协调方案，生成可视化的路径图，使执行步骤清晰、明确。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">为了确保市场部和技术部的沟通会能顺利解决问题，</span>
+<span class="prompt-task">请为我在上一个任务中草拟的沟通方案，生成一段SVG代码，绘制一个“沟通路径图”。</span>
+<span class="prompt-format">图中需要清晰展示三个阶段：“会前一对一沟通”、“正式协调会”和“会后纪要与督办”，并用箭头表示流程方向。</span></code></pre>
+        </section>
+        <section>
+            <h4>场景六：大型活动策划与宣传</h4>
+            <p><strong>核心目标:</strong> 演示AI如何辅助策划大型活动，并快速生成包括甘特图、海报、短视频在内的全套多媒体宣传材料。</p>
+            <p><strong>核心技法:</strong> 创意生成、Mermaid图、文生图、文生视频</p>
+        </section>
+        <section>
+            <h4>任务1【集思广益】</h4>
+            <p class="task-title">围绕一个活动主题，进行系统性的创意脑暴，生成多个包含线上线下联动的整合方案。</p>
+            <pre><code data-trim data-noescape><span class="prompt-role">请扮演一名顶级的活动策划专家，</span>
+<span class="prompt-context">为我司的“成立20周年庆典”，</span>
+<span class="prompt-task">策划一个包含线上线下联动的整合活动方案。</span>
+<span class="prompt-format">方案需要包含：
+1.  **活动主题**（除“继往开来”外，提供3个更具创意的备选）。
+2.  **核心创意**。
+3.  **线上活动**: 设计一个适合在公司公众号和视频号传播的互动玩法。
+4.  **线下庆典**: 设计一个包含“领导致辞、老员工故事分享、未来启动仪式”等环节的活动流程。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【按图索骥】</h4>
+            <p class="task-title">将复杂的活动筹备计划，通过代码快速生成可视化的甘特图，便于项目管理和进度跟踪。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">为了让庆典筹备工作一目了然，请为这个为期3个月的筹备项目，生成一段<span class="prompt-technique">Mermaid语法</span>的甘特图代码。</span>
+<span class="prompt-format">图中需要清晰地展示出“方案确认”、“物料设计”、“场地预定”、“嘉宾邀请”、“宣传预热”和“正式举办”等关键阶段的起止时间。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【量体裁衣】</h4>
+            <p class="task-title">为同一活动，撰写适用于不同嘉宾（如客户、老员工）的、风格和侧重点各不相同的邀请函。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">请为“公司20周年庆典”，撰写两版不同的邀请函：
+1.  一版致“重要客户与合作伙伴”的正式邀请函，突出感谢与合作共赢。
+2.  一版致“退休老员工”的温情邀请函，侧重怀旧与感恩。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【点石成金】</h4>
+            <p class="task-title">利用文生图能力，通过详细的文字描述，为活动快速生成高质量的、符合主题的视觉海报。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">请为“公司20周年庆典”活动设计一张主海报。请用一段非常详细的、专业级的提示词（Prompt）来描述它，</span>
+<span class="prompt-format">要求：
+1.  **主体**: 象征公司历史的“年轮”与指向未来的“光束”交织。
+2.  **风格**: 现代、大气、有科技感，采用蓝金色调。
+3.  **构图**: 中心构图，视觉元素围绕公司LOGO展开。
+4.  **光线**: 明亮、富有希望的光感。
+5.  **文案**: “廿载同行，光耀未来”。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务5【庖丁解牛】</h4>
+            <p class="task-title">为活动宣传，生成一个可以直接用于AI视频生成工具的、包含详细分镜和画面描述的视频脚本。</p>
+            <pre><code data-trim data-noescape><span class="prompt-task">请为“公司20周年庆典”的宣传预热，创作一个30秒短视频的脚本。并为每一幕，生成详细的镜头描述（Prompt），以便AI视频工具可以直接使用。</span>
+<span class="prompt-format">**脚本结构**：
+-   **[0-5秒]**: 快速闪回公司历史照片，配以“时间印记”的文字。
+-   **[6-15秒]**: 展现现代化的办公场景和员工奋斗的特写，配以“创新血脉”的文字。
+-   **[16-25秒]**: 展示公司产品的应用场景和客户的笑脸，配以“价值共生”的文字。
+-   **[26-30秒]**: 公司LOGO放大，出现主题“廿载同行，光耀未来”和活动日期。
+**镜头描述示例**：为第一幕生成Prompt: "A fast-paced montage of old, sepia-toned photographs showing company milestones, cinematic style, nostalgic atmosphere."</span></code></pre>
+        </section>
+        <section>
+            <h4>场景七：引入思维模型的危机情境模拟与推演</h4>
+            <p><strong>核心目标:</strong> 演示AI如何作为“战略参谋”，辅助进行危机推演，并运用成熟思维模型制定应对策略。</p>
+            <p><strong>核心技法:</strong> 情境模拟与推演、思维模型应用</p>
+        </section>
+        <section>
+            <h4>任务1【洞若观火】</h4>
+            <p class="task-title">在危机初期信息混乱时，利用AI快速梳理、归纳需要观察和监控的关键信息点。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">**情境模拟开始**：现在是周五下午4点，社交媒体上突然出现大量关于我司“智信”产品存在严重安全漏洞的帖子，并有几家科技媒体开始转发，股价出现小幅下跌。</span>
+<span class="prompt-role">请扮演我的危机管理助手，</span>
+<span class="prompt-task">首先帮我快速梳理当前需要**观察**的关键信息点有哪些？</span></code></pre>
+        </section>
+        <section>
+            <h4>任务2【审时度势】</h4>
+            <p class="task-title">结合多方信息，利用AI进行综合分析，对危机性质、影响范围和潜在风险做出评估和判断。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">信息很清晰。目前技术部门反馈，漏洞确实存在，但影响范围有限，预计3小时内可修复。市场部则认为，舆论的负面影响可能持续发酵。</span>
+<span class="prompt-task">请结合这两方面信息，进行综合**判断**：当前我们面临的核心风险是什么？最坏的可能性是什么？</span></code></pre>
+        </section>
+        <section>
+            <h4>任务3【运筹帷幄】</h4>
+            <p class="task-title">基于对形势的判断，让AI生成多个不同侧重点的应对策略选项，并分析其利弊，辅助决策。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">情况紧迫。</span>
+<span class="prompt-task">现在，请基于OODA循环的**决策**环节，为我提供三个不同侧重点的应对策略选项：
+选项A（技术主导）：以最快速度发布技术修复公告。
+选项B（公关主导）：先发布安抚性质的声明，承诺调查。
+选项C（综合方案）：技术修复与公关安抚同步进行。
+请分别阐述三个选项的利弊。</span></code></pre>
+        </section>
+        <section>
+            <h4>任务4【雷厉风行】</h4>
+            <p class="task-title">在决策确定后，让AI快速生成一份分工明确、时间到点的具体行动清单，确保执行效率。</p>
+            <pre><code data-trim data-noescape><span class="prompt-context">我们选择C方案。</span>
+<span class="prompt-task">请立即为我生成一份具体的**行动**清单，明确“对外沟通组”（由你负责起草公告）和“对内协调组”在接下来3个小时内，需要完成的具体任务、责任人和时间节点。</span></code></pre>
+        </section>
+        <section>
+            <div class="value-card expert-tip">
+                <p><strong>专家提示：常见误区</strong></p>
+                <p style="font-size: 0.9em;">AI生成的高情商沟通文案，是基于通用逻辑的‘最大公约数’。面对具体的人和复杂的办公室政治，它只能作为参考，不能替代你对人性的洞察和临场的判断。</p>
+            </div>
+        </section>
+      </section>
+      
+      <!-- Final Slides -->
+      <section>
+        <h4>总结与展望</h4>
+        <ul>
+            <li class="fragment">简要回顾“超级文秘”在AI伙伴的全程支持下，如何高效、创新地完成了从日常办公到战略支持的完整工作闭环。</li>
+            <li class="fragment">再次强调“<span class="highlight">精准提问</span>”是核心能力，“<span class="highlight">人机协同</span>”是未来范式，鼓励学员将AI内化为提升个人价值与岗位贡献的强大引擎。</li>
+        </ul>
+      </section>
+      <section>
+        <h4>未来已来：如何与AI共成长</h4>
+        <ul>
+            <li class="fragment"><strong>如何评判AI工具？</strong> (安全性、专业性、易用性、成本)</li>
+            <li class="fragment"><strong>如何持续提升提问能力？</strong> (分享学习社群、实践迭代)</li>
+            <li class="fragment"><strong>如何识别AI的局限？</strong> (强调人类的批判性思维和最终把关)</li>
+            <li class="fragment"><strong>从‘助手’到‘同事’：迎接AI智能体时代</strong> (介绍Agent概念，展望全新的人机协同模式)</li>
+        </ul>
+      </section>
+      <section>
+        <h4>团队共建行动倡议</h4>
+        <ul>
+            <li class="fragment"><strong>共建“国企文秘AI智慧库”</strong>：倡议大家共同创建一个内部共享的优秀提示词库，沉淀集体智慧。</li>
+            <li class="fragment"><strong>共创“AI应用案例集”</strong>：鼓励大家将利用AI成功解决问题的“战例”（脱敏后）记录下来，定期评选分享，形成可复制的经验。</li>
+        </ul>
+      </section>
+       <section>
+        <div style="text-align: center; margin-top: 25%;">
+            <h2>Q & A</h2>
+            <h3>感谢聆听</h3>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/highlight/highlight.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      history: true,
+      slideNumber: 'c / t',
+      controls: true,
+      progress: true,
+      center: true,
+      transition: 'slide',
+      plugins: [ RevealHighlight, RevealNotes ]
+    });
+  </script>
+</body>
+</html>

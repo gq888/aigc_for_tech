@@ -1,0 +1,92 @@
+/* ThemeSwitcher组件的样式 */
+.themeSwitcher {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000; /* 确保在最上层显示 */
+}
+
+.themeButton {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.themeButton:hover {
+  background-color: rgba(255, 255, 255, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.themeDropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 5px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 300px;
+  overflow-y: auto;
+  min-width: 150px;
+}
+
+.themeOption {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.themeOption:hover {
+  background-color: #f0f0f0;
+}
+
+.themeOption.active {
+  background-color: #e0e0e0;
+  font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .themeSwitcher {
+    top: 10px;
+    right: 10px;
+  }
+  
+  .themeButton {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  .themeOption {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* 当幻灯片处于全屏模式时的调整 */
+.reveal.overview .themeSwitcher {
+  display: none;
+}
+
+.reveal.fullscreen .themeSwitcher {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.reveal.fullscreen .themeSwitcher:hover {
+  opacity: 1;
+}

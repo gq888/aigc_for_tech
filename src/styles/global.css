@@ -1,0 +1,138 @@
+/* 设置html根元素字体大小，确保与原始页面显示效果一致 */
+html {
+  font-size: 100%;
+}
+
+/* 设置reveal.js根容器高度为100% */
+#root {
+  height: 100%;
+}
+
+:root {
+  --r-background-color: #fdfdfd;
+  --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+  --r-main-color: #333;
+  --r-heading-color: #111;
+  --r-link-color: #005A9C;
+  --r-selection-background-color: rgba(0, 90, 156, 0.25);
+  --r-heading-font: var(--r-main-font);
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 600;
+  --r-block-margin: 20px;
+  --highlight-color: #005A9C; /* Corporate Blue for emphasis */
+  --danger-color: #D9534F; /* Red for warnings/principles */
+}
+
+.reveal {
+  font-family: var(--r-main-font);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: var(--r-heading-font);
+  color: var(--r-heading-color);
+  text-transform: var(--r-heading-text-transform);
+  font-weight: var(--r-heading-font-weight);
+  margin-bottom: 30px;
+  padding: 0 40px;
+}
+
+.reveal h1 { font-size: 2.5em; }
+.reveal h2 { font-size: 1.7em; }
+.reveal h3 { font-size: 1.3em; }
+.reveal h4 { font-size: 1.1em; }
+
+.reveal p, .reveal li {
+  font-size: 0.85em;
+  line-height: 1.7;
+  padding: 0 40px;
+}
+
+.reveal ul {
+  list-style: none;
+  padding: 0;
+  margin-left: 0;
+}
+
+.reveal li {
+  padding-left: 2em;
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.reveal li::before {
+  content: "■";
+  color: var(--highlight-color);
+  position: absolute;
+  left: 40px;
+  top: 0.15em;
+  font-size: 0.8em;
+}
+
+.reveal pre {
+  border-radius: 8px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  width: calc(100% - 80px);
+  margin: 20px 40px;
+  font-size: 0.6em;
+}
+
+.reveal pre code {
+  padding: 15px 25px;
+  max-height: 500px;
+  line-height: 1.6;
+  white-space: pre-wrap; /* This is the key for wrapping */
+  word-wrap: break-word;   /* Ensures long words break */
+}
+
+.reveal .highlight {
+  color: var(--highlight-color);
+  font-weight: 600;
+}
+
+.reveal .chapter-title {
+  font-size: 1.1em;
+  color: #888;
+  font-weight: 400;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 40px;
+}
+
+.reveal .task-title {
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 10px;
+    padding: 0 40px;
+}
+
+.reveal .value-card {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--highlight-color);
+    padding: 20px;
+    margin: 20px 40px;
+    border-radius: 0 8px 8px 0;
+    width: calc(100% - 80px);
+}
+ .reveal .value-card p {
+    padding: 0;
+ }
+
+.reveal .expert-tip {
+    background-color: #fff9e6;
+    border-left: 4px solid #f0ad4e;
+}
+
+/* Prompt Engineering Color Styles */
+.prompt-role { color: #D9534F; font-weight: bold; } /* Red */
+.prompt-task { color: #0275D8; } /* Blue */
+.prompt-context { color: #5CB85C; } /* Green */
+.prompt-format { color: #F0AD4E; } /* Orange */
+.prompt-technique { color: #6f42c1; font-style: italic; } /* Purple */

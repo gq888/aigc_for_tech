@@ -1,0 +1,69 @@
+/* 缩略图切换按钮样式 */
+.thumbnailsButton {
+  position: fixed;
+  top: 20px;
+  right: 150px; /* 与主题切换按钮保持一定距离 */
+  z-index: 1000; /* 确保在最上层 */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+/* 按钮悬停效果 */
+.thumbnailsButton:hover {
+  background-color: rgba(255, 255, 255, 1);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 按钮激活效果 */
+.thumbnailsButton:active {
+  transform: translateY(0);
+}
+
+/* 图标样式 */
+.icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* 标签样式 */
+.label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .thumbnailsButton {
+    right: 10px;
+    top: 60px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .label {
+    display: none; /* 在小屏幕上只显示图标 */
+  }
+}
+
+/* 暗黑主题适配 */
+[data-theme='dark'] .thumbnailsButton,
+.reveal.has-dark-background .thumbnailsButton {
+  background-color: rgba(40, 40, 40, 0.9);
+  color: #fff;
+  border-color: #666;
+}
+
+[data-theme='dark'] .thumbnailsButton:hover,
+.reveal.has-dark-background .thumbnailsButton:hover {
+  background-color: rgba(50, 50, 50, 1);
+}
